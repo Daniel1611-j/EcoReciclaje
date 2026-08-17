@@ -1,0 +1,117 @@
+﻿@using EcoReciclaje.Models
+
+@{
+    ViewBag.Title = "EcoReciclaje";
+
+    List<Material> materiales =
+        ViewBag.Materiales as List<Material>;
+}
+
+<div class="eco-contenedor">
+
+    <header class="eco-header">
+
+        <h1>♻ EcoReciclaje</h1>
+
+        <p>
+            Recicla, acumula puntos y ayuda
+            a proteger nuestro planeta.
+        </p>
+
+    </header>
+
+
+    <nav class="eco-menu"
+         aria-label="Menú principal">
+
+        @Html.ActionLink(
+            "👤 Registrar usuario",
+            "RegistrarUsuario",
+            "Reciclaje",
+            null,
+            new { @class = "eco-boton" }
+        )
+
+        @Html.ActionLink(
+            "♻ Registrar reciclaje",
+            "RegistrarReciclaje",
+            "Reciclaje",
+            null,
+            new
+            {
+                @class =
+                    "eco-boton eco-boton-secundario"
+            }
+        )
+
+        @Html.ActionLink(
+            "📊 Ver estadísticas",
+            "Estadisticas",
+            "Reciclaje",
+            null,
+            new
+            {
+                @class =
+                    "eco-boton eco-boton-estadisticas"
+            }
+        )
+
+        @Html.ActionLink(
+            "🎁 Canjear recompensa",
+            "Canjear",
+            "Reciclaje",
+            null,
+            new
+            {
+                @class =
+                    "eco-boton eco-boton-canje"
+            }
+        )
+
+    </nav>
+
+
+    <section>
+
+        <h2>Materiales reciclables</h2>
+
+        <p>
+            Estos son los materiales aceptados
+            actualmente y los puntos obtenidos
+            por kilogramo.
+        </p>
+
+
+        <div class="materiales-grid">
+
+            @if (materiales != null)
+            {
+                foreach (Material material
+                    in materiales)
+                {
+                    <article class="material-card">
+
+                        <h3>
+                            @material.Nombre
+                        </h3>
+
+                        <p>
+                            @material.Descripcion
+                        </p>
+
+                        <p class="puntos">
+
+                            @material.PuntosPorKg
+                            puntos / kg
+
+                        </p>
+
+                    </article>
+                }
+            }
+
+        </div>
+
+    </section>
+
+</div>

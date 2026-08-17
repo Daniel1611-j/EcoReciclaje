@@ -1,0 +1,105 @@
+﻿@model EcoReciclaje.Models.RegistroReciclaje
+
+@{
+    ViewBag.Title = "Registrar Reciclaje";
+}
+
+<h1>♻ EcoReciclaje</h1>
+
+<h2>Registrar material reciclado</h2>
+
+<p>
+    Seleccione el usuario, el material y
+    la cantidad reciclada.
+</p>
+
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+
+        <strong>
+            @ViewBag.Mensaje
+        </strong>
+
+    </div>
+}
+
+
+@using (Html.BeginForm(
+    "RegistrarReciclaje",
+    "Reciclaje",
+    FormMethod.Post))
+{
+    <div class="form-group">
+
+        <label>Usuario</label>
+
+        @Html.DropDownListFor(
+            model => model.IdUsuario,
+            (SelectList)ViewBag.Usuarios,
+            "Seleccione un usuario",
+            new { @class = "form-control" }
+        )
+
+    </div>
+
+
+    <br />
+
+
+    <div class="form-group">
+
+        <label>Material reciclable</label>
+
+        @Html.DropDownListFor(
+            model => model.IdMaterial,
+            (SelectList)ViewBag.ListaMateriales,
+            "Seleccione un material",
+            new { @class = "form-control" }
+        )
+
+    </div>
+
+
+    <br />
+
+
+    <div class="form-group">
+
+        <label>Cantidad en kilogramos</label>
+
+        @Html.TextBoxFor(
+            model => model.CantidadKg,
+            new
+            {
+                @class = "form-control",
+                type = "number",
+                step = "0.01",
+                min = "0.01",
+                placeholder = "Ejemplo: 5"
+            }
+        )
+
+    </div>
+
+
+    <br />
+
+
+    <button type="submit"
+            class="btn btn-success">
+
+        Registrar reciclaje
+
+    </button>
+}
+
+
+<br />
+
+@Html.ActionLink(
+    "Volver al inicio",
+    "Index",
+    "Reciclaje"
+)

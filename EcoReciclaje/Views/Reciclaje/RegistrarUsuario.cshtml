@@ -1,0 +1,89 @@
+﻿@model EcoReciclaje.Models.Usuario
+
+@{
+    ViewBag.Title = "Registrar Usuario";
+}
+
+<h1>♻ EcoReciclaje</h1>
+
+<h2>Registrar usuario</h2>
+
+@if (ViewBag.Mensaje != null)
+{
+    <div>
+        <strong>@ViewBag.Mensaje</strong>
+    </div>
+
+    <br />
+}
+
+@using (Html.BeginForm(
+    "RegistrarUsuario",
+    "Reciclaje",
+    FormMethod.Post))
+{
+    <div>
+        <label>Nombre</label>
+
+        <br />
+
+        @Html.TextBoxFor(
+            model => model.Nombre,
+            new
+            {
+                @class = "form-control",
+                placeholder = "Ingrese su nombre"
+            }
+        )
+    </div>
+
+    <br />
+
+    <div>
+        <label>Correo electrónico</label>
+
+        <br />
+
+        @Html.TextBoxFor(
+            model => model.Correo,
+            new
+            {
+                @class = "form-control",
+                placeholder = "ejemplo@correo.com",
+                type = "email"
+            }
+        )
+    </div>
+
+    <br />
+
+    <div>
+        <label>Teléfono</label>
+
+        <br />
+
+        @Html.TextBoxFor(
+            model => model.Telefono,
+            new
+            {
+                @class = "form-control",
+                placeholder = "88888888"
+            }
+        )
+    </div>
+
+    <br />
+
+    <button type="submit"
+            class="btn btn-success">
+        Registrar usuario
+    </button>
+}
+
+<br />
+
+@Html.ActionLink(
+    "Volver a materiales",
+    "Index",
+    "Reciclaje"
+)

@@ -1,0 +1,139 @@
+﻿@using System.Linq
+@using EcoReciclaje.Models
+@{
+    ViewBag.Title = "Estadísticas";
+
+    EstadisticaReciclaje estadisticas =
+        ViewBag.Estadisticas as EstadisticaReciclaje;
+
+    List<RegistroReciclaje> registros =
+        ViewBag.Registros as List<RegistroReciclaje>;
+
+    List<Usuario> usuarios =
+        ViewBag.Usuarios as List<Usuario>;
+
+    List<Material> materiales =
+        ViewBag.Materiales as List<Material>;
+}
+
+<h1>♻ EcoReciclaje</h1>
+
+<h2>Estadísticas de reciclaje</h2>
+
+@if (estadisticas != null)
+{
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="well text-center">
+                <h3>Total reciclado</h3>
+
+                <h2>
+                    @estadisticas.TotalKg.ToString("0.00") kg
+                </h2>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="well text-center">
+                <h3>Puntos generados</h3>
+
+                <h2>
+                    @estadisticas.TotalPuntos
+                </h2>
+            </div>
+        </div>
+
+
+        <div class="col-md-4">
+            <div class="well text-center">
+                <h3>Registros</h3>
+
+                <h2>
+                    @estadisticas.TotalRegistros
+                </h2>
+            </div>
+        </div>
+
+    </div>
+}
+
+
+<hr />
+
+
+<h2>Historial de reciclaje</h2>
+
+<table class="table table-bordered table-striped">
+
+    <thead>
+
+        <tr>
+            <th>Usuario</th>
+            <th>Material</th>
+            <th>Cantidad</th>
+            <th>Puntos</th>
+            <th>Fecha</th>
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+        @if (registros != null)
+        {
+            foreach (RegistroReciclaje registro in registros)
+            {
+                Usuario usuario =
+                    usuarios.FirstOrDefault(
+                        u => u.IdUsuario == registro.IdUsuario
+                    );
+
+                Material material =
+                    materiales.FirstOrDefault(
+                        m => m.IdMaterial == registro.IdMaterial
+                    );
+
+                <tr>
+
+                    <td>
+                        @(usuario != null
+                        ? usuario.Nombre
+                        : "Desconocido")
+                    </td>
+
+                    <td>
+                        @(material != null
+                        ? material.Nombre
+                        : "Desconocido")
+                    </td>
+
+                    <td>
+                        @registro.CantidadKg.ToString("0.00") kg
+                    </td>
+
+                    <td>
+                        @registro.PuntosObtenidos
+                    </td>
+
+                    <td>
+                        @registro.Fecha.ToString("dd/MM/yyyy HH:mm")
+                    </td>
+
+                </tr>
+            }
+        }
+
+    </tbody>
+
+</table>
+
+
+@Html.ActionLink(
+    "Volver al inicio",
+    "Index",
+    "Reciclaje",
+    null,
+    new { @class = "btn btn-default" }
+)

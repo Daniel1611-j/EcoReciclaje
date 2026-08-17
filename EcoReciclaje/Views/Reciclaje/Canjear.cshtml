@@ -1,0 +1,88 @@
+﻿@model EcoReciclaje.Models.Canje
+
+@{
+    ViewBag.Title = "Canjear Recompensa";
+}
+
+<h1>♻ EcoReciclaje</h1>
+
+<h2>Canjear recompensa</h2>
+
+<p>
+    Seleccione un usuario y la recompensa
+    que desea canjear.
+</p>
+
+
+@if (ViewBag.Mensaje != null)
+{
+    <div class="alert alert-info">
+
+        <strong>
+            @ViewBag.Mensaje
+        </strong>
+
+    </div>
+}
+
+
+@using (Html.BeginForm(
+    "Canjear",
+    "Reciclaje",
+    FormMethod.Post))
+{
+    <div class="form-group">
+
+        <label>Usuario</label>
+
+        @Html.DropDownListFor(
+            model => model.IdUsuario,
+            (SelectList)ViewBag.UsuariosCanje,
+            "Seleccione un usuario",
+            new { @class = "form-control" }
+        )
+
+    </div>
+
+
+    <br />
+
+
+    <div class="form-group">
+
+        <label>Recompensa</label>
+
+        @Html.DropDownListFor(
+            model => model.IdRecompensa,
+            (SelectList)ViewBag.Recompensas,
+            "Seleccione una recompensa",
+            new { @class = "form-control" }
+        )
+
+    </div>
+
+
+    <br />
+
+
+    <button type="submit"
+            class="btn btn-success"
+            onclick="return confirmarCanje();">
+
+        Canjear recompensa
+
+    </button>
+}
+
+
+<br />
+<br />
+
+
+@Html.ActionLink(
+    "Volver al inicio",
+    "Index",
+    "Reciclaje",
+    null,
+    new { @class = "btn btn-default" }
+)
